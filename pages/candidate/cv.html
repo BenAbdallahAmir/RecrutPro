@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mon CV - RecrutPro</title>
+    <meta name="description" content="Creez votre CV et exportez-le en PDF.">
+    <meta name="theme-color" content="#FAF9F6">
+    <link rel="icon" href="../../assets/icons/favicon.svg">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/dashboards.css">
+    <link rel="stylesheet" href="../../css/pages/cv.css">
+  </head>
+  <body data-page="cv">
+    <div class="dash">
+      <div class="offcanvas-lg offcanvas-start dash-sidebar" tabindex="-1" id="dashSidebar">
+        <div class="offcanvas-header">
+          <h2 class="offcanvas-title h6 text-white" id="dashSidebarTitle">Menu</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#dashSidebar"></button>
+        </div>
+
+        <div class="offcanvas-body p-0 h-100">
+          <div class="dash-sidebar-inner">
+            <a class="brand dash-brand" href="../../index.html">
+              <img class="brand-mark" src="../../assets/icons/favicon.svg" alt="" width="32" height="32">
+              <span class="brand-name">Recrut<span>Pro</span></span>
+            </a>
+
+            <span class="dash-role">Espace candidat</span>
+
+            <nav>
+              <p class="dash-nav-title">Mon espace</p>
+              <ul class="dash-nav">
+                <li>
+                  <a href="dashboard.html"><i class="bi bi-grid"></i>Tableau de bord</a>
+                </li>
+                <li>
+                  <a href="applications.html"><i class="bi bi-send"></i>Mes candidatures</a>
+                </li>
+              </ul>
+
+              <p class="dash-nav-title">Mon profil</p>
+              <ul class="dash-nav">
+                <li>
+                  <a href="profile.html"><i class="bi bi-person"></i>Informations</a>
+                </li>
+                <li>
+                  <a class="active" href="cv.html"><i class="bi bi-file-earmark-text"></i>Mon CV</a>
+                </li>
+              </ul>
+            </nav>
+
+            <div class="dash-sidebar-foot">
+              <ul class="dash-nav">
+                <li>
+                  <a href="../../index.html"><i class="bi bi-house"></i>Retour au site</a>
+                </li>
+                <li>
+                  <a href="#" data-action="logout"> <i class="bi bi-box-arrow-right"></i>Se deconnecter </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-main">
+        <header class="dash-topbar">
+          <button
+            class="dash-menu-btn d-lg-none"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#dashSidebar"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+
+          <div class="flex-grow-1 min-w-0">
+            <h1 class="dash-topbar-title">Mon CV</h1>
+            <p class="dash-topbar-sub">Completez votre CV, puis exportez-le en PDF</p>
+          </div>
+
+          <div class="d-none d-sm-flex align-items-center gap-2" data-topbar-user></div>
+        </header>
+
+        <main class="dash-content guarded" id="main">
+          <div class="row g-4">
+            <!-- Colonne d'edition -->
+            <div class="col-xl-6 cv-editor">
+              <form class="form-card" data-cv-form novalidate>
+                <div class="form-block">
+                  <h2 class="form-block-title">En-tete</h2>
+                  <div class="row g-3">
+                    <div class="col-sm-6 form-group">
+                      <label class="form-label" for="cv-name">Nom complet *</label>
+                      <input class="form-control" type="text" id="cv-name" name="fullName">
+                      <p class="field-error"></p>
+                    </div>
+                    <div class="col-sm-6 form-group">
+                      <label class="form-label" for="cv-title">Titre</label>
+                      <input
+                        class="form-control"
+                        type="text"
+                        id="cv-title"
+                        name="title"
+                        placeholder="Developpeuse front-end">
+                    </div>
+                    <div class="col-sm-6 form-group">
+                      <label class="form-label" for="cv-email">Email</label>
+                      <input class="form-control" type="email" id="cv-email" name="email">
+                      <p class="field-error"></p>
+                    </div>
+                    <div class="col-sm-6 form-group">
+                      <label class="form-label" for="cv-phone">Telephone</label>
+                      <input class="form-control" type="tel" id="cv-phone" name="phone">
+                    </div>
+                    <div class="col-12 form-group">
+                      <label class="form-label" for="cv-city">Ville</label>
+                      <input class="form-control" type="text" id="cv-city" name="city">
+                    </div>
+                    <div class="col-12 form-group">
+                      <label class="form-label" for="cv-summary">Accroche</label>
+                      <textarea
+                        class="form-control"
+                        id="cv-summary"
+                        name="summary"
+                        rows="3"
+                        placeholder="Deux ou trois phrases qui resument votre parcours."
+                      ></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-block">
+                  <h2 class="form-block-title">Competences et langues</h2>
+                  <div class="row g-3">
+                    <div class="col-12 form-group">
+                      <label class="form-label" for="cv-skills">Competences</label>
+                      <input
+                        class="form-control"
+                        type="text"
+                        id="cv-skills"
+                        name="skills"
+                        placeholder="JavaScript, React, Git">
+                      <p class="form-text">Separez-les par des virgules.</p>
+                    </div>
+                    <div class="col-12 form-group">
+                      <label class="form-label" for="cv-languages">Langues</label>
+                      <input
+                        class="form-control"
+                        type="text"
+                        id="cv-languages"
+                        name="languages"
+                        placeholder="Arabe, Francais, Anglais">
+                      <p class="form-text">Separez-les par des virgules.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit">Enregistrer le CV</button>
+                  <span class="text-muted-warm" data-cv-saved></span>
+                </div>
+              </form>
+
+              <!-- Experiences -->
+              <section class="form-card mt-4">
+                <div class="dash-section-head">
+                  <h2 class="form-block-title mb-0" id="exp-title">Experiences</h2>
+                  <button class="btn btn-outline-dark btn-sm" type="button" data-add-entry="experiences">
+                    <i class="bi bi-plus-lg"></i>Ajouter
+                  </button>
+                </div>
+                <div data-entry-list="experiences"></div>
+              </section>
+
+              <!-- Formations -->
+              <section class="form-card mt-4">
+                <div class="dash-section-head">
+                  <h2 class="form-block-title mb-0" id="edu-title">Formations</h2>
+                  <button class="btn btn-outline-dark btn-sm" type="button" data-add-entry="educations">
+                    <i class="bi bi-plus-lg"></i>Ajouter
+                  </button>
+                </div>
+                <div data-entry-list="educations"></div>
+              </section>
+            </div>
+
+            <!-- Colonne d'apercu : c'est elle, et elle seule, qui est imprimee -->
+            <div class="col-xl-6 cv-preview-col">
+              <div class="cv-preview-head">
+                <h2 class="dash-section-title">Apercu</h2>
+                <button class="btn btn-primary btn-sm" type="button" data-export-pdf>
+                  <i class="bi bi-download"></i>Exporter en PDF
+                </button>
+              </div>
+              <article class="cv-sheet" data-cv-preview></article>
+              <p class="demo-note mt-3">
+                <i class="bi bi-info-circle"></i>
+                L'export ouvre la fenetre d'impression : choisissez "Enregistrer au format PDF".
+              </p>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" defer></script>
+
+    <!-- Application : utils, noyau, modeles, services, interface -->
+    <script src="../../js/core/constants.js" defer></script>
+    <script src="../../js/core/storage.js" defer></script>
+    <script src="../../js/core/navigation.js" defer></script>
+    <script src="../../js/core/session.js" defer></script>
+    <script src="../../js/core/guard.js" defer></script>
+    <script src="../../js/utils/formatter.js" defer></script>
+    <script src="../../js/utils/validator.js" defer></script>
+    <script src="../../js/models/user.model.js" defer></script>
+    <script src="../../js/models/job.model.js" defer></script>
+    <script src="../../js/models/application.model.js" defer></script>
+    <script src="../../js/models/interview.model.js" defer></script>
+    <script src="../../js/models/cv.model.js" defer></script>
+    <script src="../../js/services/auth.service.js" defer></script>
+    <script src="../../js/services/job.service.js" defer></script>
+    <script src="../../js/services/application.service.js" defer></script>
+    <script src="../../js/services/interview.service.js" defer></script>
+    <script src="../../js/services/candidate.service.js" defer></script>
+    <script src="../../js/services/company.service.js" defer></script>
+    <script src="../../js/services/cv.service.js" defer></script>
+    <script src="../../js/data/seed.js" defer></script>
+    <script src="../../js/ui/toast.js" defer></script>
+    <script src="../../js/ui/templates.js" defer></script>
+    <script src="../../js/ui/navbar.js" defer></script>
+    <script src="../../js/main.js" defer></script>
+
+    <!-- Script propre a cette page -->
+    <script src="../../js/pages/candidate/cv.page.js" defer></script>
+  </body>
+</html>

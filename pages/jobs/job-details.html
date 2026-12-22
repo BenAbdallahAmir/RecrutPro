@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detail de l'offre - RecrutPro</title>
+    <meta name="description" content="Consultez le detail d'une offre publiee sur RecrutPro et postulez en ligne.">
+    <meta name="theme-color" content="#FAF9F6">
+    <link rel="icon" href="../../assets/icons/favicon.svg">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/pages/job-details.css">
+  </head>
+  <body data-page="jobs">
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a class="navbar-brand brand" href="../../index.html">
+            <img src="../../assets/icons/favicon.svg" alt="RecrutPro" width="32" height="32">
+            <span class="brand-name">Recrut<span>Pro</span></span>
+          </a>
+
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav nav-main mx-lg-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="../../index.html">Accueil</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="../../index.html#apropos">A propos</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="../../index.html#services">Services</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="../../index.html#offres">Offres</a>
+              </li>
+            </ul>
+            <!-- Zone remplie par js/ui/navbar.js selon l'utilisateur connecte -->
+            <div class="nav-actions d-flex align-items-center gap-2" data-navbar-actions></div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- En-tete et corps injectes par js/pages/job-details.page.js a partir
+         de l'identifiant passe dans l'URL (?id=...). -->
+      <div data-job-detail>
+        <section class="jobd-hero">
+          <div class="container">
+            <p class="text-muted-warm">Chargement de l'offre...</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Formulaire de candidature -->
+      <section class="apply-section" id="postuler" data-apply-section hidden>
+        <div class="container">
+          <div class="apply-head">
+            <h2 class="section-title" id="apply-title">Postuler a cette offre.</h2>
+            <p class="section-lead" data-apply-lead>Les champs marques d'une etoile sont obligatoires.</p>
+          </div>
+
+          <!-- Message affiche quand le visiteur n'est pas connecte en candidat -->
+          <div class="apply-gate" data-apply-gate hidden></div>
+
+          <form class="apply-form" data-apply-form novalidate hidden>
+            <div class="row g-3">
+              <div class="col-sm-6 form-group">
+                <label class="form-label" for="ap-first">Prenom *</label>
+                <input class="form-control" type="text" id="ap-first" name="firstName" autocomplete="given-name">
+                <p class="field-error"></p>
+              </div>
+              <div class="col-sm-6 form-group">
+                <label class="form-label" for="ap-last">Nom *</label>
+                <input class="form-control" type="text" id="ap-last" name="lastName" autocomplete="family-name">
+                <p class="field-error"></p>
+              </div>
+              <div class="col-sm-6 form-group">
+                <label class="form-label" for="ap-email">Adresse email *</label>
+                <input class="form-control" type="email" id="ap-email" name="email" autocomplete="email">
+                <p class="field-error"></p>
+              </div>
+              <div class="col-sm-6 form-group">
+                <label class="form-label" for="ap-phone">Telephone *</label>
+                <input class="form-control" type="tel" id="ap-phone" name="phone" autocomplete="tel">
+                <p class="field-error"></p>
+              </div>
+
+              <div class="col-12 form-group">
+                <label class="form-label" for="ap-city">Ville actuelle</label>
+                <input class="form-control" type="text" id="ap-city" name="city">
+              </div>
+
+              <div class="col-12 form-group">
+                <label class="form-label" for="ap-cv">CV *</label>
+                <label class="file-drop" for="ap-cv">
+                  <span class="file-drop-icon"><i class="bi bi-upload"></i></span>
+                  <span class="file-drop-text" data-file-name><strong>Cliquez pour envoyer</strong> votre CV</span>
+                  <span class="file-drop-hint">PDF, DOC ou DOCX</span>
+                </label>
+                <input class="visually-hidden" type="file" id="ap-cv" name="cv" accept=".pdf,.doc,.docx">
+                <p class="field-error"></p>
+              </div>
+
+              <div class="col-12 form-group">
+                <label class="form-label" for="ap-portfolio">Portfolio ou LinkedIn</label>
+                <input class="form-control" type="url" id="ap-portfolio" name="portfolio" placeholder="https://">
+                <p class="field-error"></p>
+              </div>
+
+              <div class="col-12 form-group">
+                <div class="d-flex align-items-baseline justify-content-between gap-3">
+                  <label class="form-label mb-0" for="ap-cover">Lettre de motivation</label>
+                  <span class="form-text">Facultatif</span>
+                </div>
+                <textarea
+                  class="form-control mt-2"
+                  id="ap-cover"
+                  name="coverLetter"
+                  rows="5"
+                  data-cover-placeholder
+                  placeholder="Expliquez en quelques lignes pourquoi ce poste vous interesse."
+                ></textarea>
+              </div>
+
+              <div class="col-12 apply-submit">
+                <button class="btn btn-primary btn-lg" type="submit">Envoyer ma candidature</button>
+                
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer site-footer-center">
+      <div class="container">
+        <div class="footer-brand">
+          <a class="brand" href="../../index.html">
+            <img src="../../assets/icons/favicon.svg" alt="RecrutPro" width="32" height="32">
+            <span class="brand-name">Recrut<span>Pro</span></span>
+          </a>
+          <p class="footer-about">
+            Une plateforme ou les entreprises publient leurs offres et ou les professionnels trouvent le poste qui leur
+            correspond.
+          </p>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="mb-0">&copy; 2026 RecrutPro. Tous droits reserves.</p>
+          <ul class="footer-legal">
+            <li><a href="../../404.html">Confidentialite</a></li>
+            <li><a href="../../404.html">Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" defer></script>
+
+    <!-- Application : utils, noyau, modeles, services, interface -->
+    <script src="../../js/core/constants.js" defer></script>
+    <script src="../../js/core/storage.js" defer></script>
+    <script src="../../js/core/navigation.js" defer></script>
+    <script src="../../js/core/session.js" defer></script>
+    <script src="../../js/core/guard.js" defer></script>
+    <script src="../../js/utils/formatter.js" defer></script>
+    <script src="../../js/utils/validator.js" defer></script>
+    <script src="../../js/models/user.model.js" defer></script>
+    <script src="../../js/models/job.model.js" defer></script>
+    <script src="../../js/models/application.model.js" defer></script>
+    <script src="../../js/models/interview.model.js" defer></script>
+    <script src="../../js/models/cv.model.js" defer></script>
+    <script src="../../js/services/auth.service.js" defer></script>
+    <script src="../../js/services/job.service.js" defer></script>
+    <script src="../../js/services/application.service.js" defer></script>
+    <script src="../../js/services/interview.service.js" defer></script>
+    <script src="../../js/services/candidate.service.js" defer></script>
+    <script src="../../js/services/company.service.js" defer></script>
+    <script src="../../js/services/cv.service.js" defer></script>
+    <script src="../../js/data/seed.js" defer></script>
+    <script src="../../js/ui/toast.js" defer></script>
+    <script src="../../js/ui/templates.js" defer></script>
+    <script src="../../js/ui/navbar.js" defer></script>
+    <script src="../../js/main.js" defer></script>
+
+    <!-- Script propre a cette page -->
+    <script src="../../js/pages/job-details.page.js" defer></script>
+  </body>
+</html>

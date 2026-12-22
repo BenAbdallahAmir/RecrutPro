@@ -1,0 +1,61 @@
+
+.form-card {
+  max-width: 56rem;
+}
+
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 56rem;
+  margin-bottom: var(--space-5);
+  padding: var(--space-5);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.profile-head-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-head-name {
+  margin: 0;
+  font-size: var(--fs-lg);
+  line-height: 1.2;
+}
+
+.profile-head-role {
+  margin: 0.15rem 0 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.profile-head-meta {
+  text-align: right;
+}
+
+.profile-head-meta .status {
+  margin-bottom: var(--space-2);
+}
+
+#pr-years {
+  max-width: 10rem;
+}
+
+@media (max-width: 575.98px) {
+  .profile-head {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .profile-head-meta {
+    text-align: left;
+  }
+
+  #pr-years {
+    max-width: none;
+  }
+}

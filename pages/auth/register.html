@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Creer un compte - RecrutPro</title>
+    <meta name="description" content="Creez un compte candidat ou entreprise sur RecrutPro.">
+    <meta name="theme-color" content="#FAF9F6">
+    <link rel="icon" href="../../assets/icons/favicon.svg">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/pages/auth.css">
+  </head>
+  <body class="auth-page" data-page="register">
+    <div class="auth">
+      <div class="auth-main">
+        <header class="auth-top">
+          <a class="brand" href="../../index.html">
+            <img src="../../assets/icons/favicon.svg" alt="RecrutPro" width="32" height="32">
+            <span class="brand-name">Recrut<span>Pro</span></span>
+          </a>
+          <a class="auth-back" href="../../index.html"> <i class="bi bi-chevron-left"></i>Retour au site </a>
+        </header>
+
+        <main class="auth-forms" id="main">
+          <section class="auth-panel">
+            <h1 class="auth-title" id="register-title">Creer votre compte.</h1>
+            <p class="auth-lead">Dites-nous comment vous allez utiliser RecrutPro, nous adaptons la suite.</p>
+
+            <form class="auth-form" data-register-form novalidate>
+              <fieldset class="role-picker">
+                <legend class="form-label">Je souhaite</legend>
+                <div class="role-options">
+                  <label class="role-option">
+                    <input type="radio" name="role" value="candidate" checked>
+                    <span class="role-card">
+                      <i class="bi bi-search"></i>
+                      <span class="role-name">Trouver un emploi</span>
+                      <span class="role-desc">Creer un profil et postuler</span>
+                    </span>
+                  </label>
+                  <label class="role-option">
+                    <input type="radio" name="role" value="company">
+                    <span class="role-card">
+                      <i class="bi bi-briefcase"></i>
+                      <span class="role-name">Recruter</span>
+                      <span class="role-desc">Publier des offres et voir les candidats</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Champ du candidat : un seul nom complet, comme la maquette -->
+              <div class="form-group" data-role-fields="candidate">
+                <label class="form-label" for="reg-fullname">Nom complet</label>
+                <input class="form-control" type="text" id="reg-fullname" name="fullName" autocomplete="name">
+                <p class="field-error"></p>
+              </div>
+
+              <!-- Champ de l'entreprise, masque par defaut -->
+              <div class="form-group" data-role-fields="company" hidden>
+                <label class="form-label" for="reg-company">Nom de l'entreprise</label>
+                <input class="form-control" type="text" id="reg-company" name="companyName">
+                <p class="field-error"></p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reg-email">Adresse email</label>
+                <input class="form-control" type="email" id="reg-email" name="email">
+                <p class="field-error"></p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="reg-password">Mot de passe</label>
+                <input
+                  class="form-control"
+                  type="password"
+                  id="reg-password"
+                  name="password"
+                  autocomplete="new-password">
+                <p class="form-text">Au moins 8 caracteres.</p>
+                <p class="field-error"></p>
+              </div>
+
+              <button class="btn btn-primary btn-lg w-100" type="submit">Creer mon compte</button>
+            </form>
+
+            <p class="auth-switch">Deja inscrit ? <a href="login.html">Se connecter</a></p>
+          </section>
+        </main>
+
+        <footer class="auth-footer text-center align-self-center">
+          <p class="mb-0">&copy; 2026 RecrutPro</p>
+        </footer>
+      </div>
+
+      <aside class="auth-aside">
+        <div class="auth-aside-content">
+          <h2 class="auth-aside-title" id="aside-title">Chaque candidature, suivie du depart a la reponse.</h2>
+          <p>
+            Les candidats voient ou en est chaque dossier. Les entreprises retrouvent tous leurs candidats au meme
+            endroit.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" defer></script>
+
+    <!-- Application : utils, noyau, modeles, services, interface -->
+    <script src="../../js/core/constants.js" defer></script>
+    <script src="../../js/core/storage.js" defer></script>
+    <script src="../../js/core/navigation.js" defer></script>
+    <script src="../../js/core/session.js" defer></script>
+    <script src="../../js/core/guard.js" defer></script>
+    <script src="../../js/utils/formatter.js" defer></script>
+    <script src="../../js/utils/validator.js" defer></script>
+    <script src="../../js/models/user.model.js" defer></script>
+    <script src="../../js/models/job.model.js" defer></script>
+    <script src="../../js/models/application.model.js" defer></script>
+    <script src="../../js/models/interview.model.js" defer></script>
+    <script src="../../js/models/cv.model.js" defer></script>
+    <script src="../../js/services/auth.service.js" defer></script>
+    <script src="../../js/services/job.service.js" defer></script>
+    <script src="../../js/services/application.service.js" defer></script>
+    <script src="../../js/services/interview.service.js" defer></script>
+    <script src="../../js/services/candidate.service.js" defer></script>
+    <script src="../../js/services/company.service.js" defer></script>
+    <script src="../../js/services/cv.service.js" defer></script>
+    <script src="../../js/data/seed.js" defer></script>
+    <script src="../../js/ui/toast.js" defer></script>
+    <script src="../../js/ui/templates.js" defer></script>
+    <script src="../../js/ui/navbar.js" defer></script>
+    <script src="../../js/main.js" defer></script>
+
+    <!-- Script propre a cette page -->
+    <script src="../../js/pages/auth/register.page.js" defer></script>
+  </body>
+</html>

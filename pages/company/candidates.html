@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rechercher des profils - RecrutPro</title>
+    <meta name="description" content="Recherchez des candidats par competence et par ville.">
+    <meta name="theme-color" content="#FAF9F6">
+    <link rel="icon" href="../../assets/icons/favicon.svg">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/dashboards.css">
+    <link rel="stylesheet" href="../../css/pages/candidates.css">
+  </head>
+  <body data-page="candidates">
+    <div class="dash">
+      <div class="offcanvas-lg offcanvas-start dash-sidebar" tabindex="-1" id="dashSidebar">
+        <div class="offcanvas-header">
+          <h2 class="offcanvas-title h6 text-white" id="dashSidebarTitle">Menu</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#dashSidebar"></button>
+        </div>
+
+        <div class="offcanvas-body p-0">
+          <div class="dash-sidebar-inner">
+            <a class="brand dash-brand" href="../../index.html">
+              <img class="brand-mark" src="../../assets/icons/favicon.svg" alt="" width="32" height="32">
+              <span class="brand-name">Recrut<span>Pro</span></span>
+            </a>
+
+            <span class="dash-role">Espace entreprise</span>
+
+            <nav>
+              <p class="dash-nav-title">Mon espace</p>
+              <ul class="dash-nav">
+                <li>
+                  <a href="dashboard.html"><i class="bi bi-grid"></i>Tableau de bord</a>
+                </li>
+              </ul>
+
+              <p class="dash-nav-title">Recrutement</p>
+              <ul class="dash-nav">
+                <li>
+                  <a href="jobs.html"><i class="bi bi-briefcase"></i>Mes offres</a>
+                </li>
+                <li>
+                  <a href="applications.html"><i class="bi bi-inbox"></i>Candidatures</a>
+                </li>
+                <li>
+                  <a href="interviews.html"><i class="bi bi-calendar-check"></i>Entretiens</a>
+                </li>
+                <li>
+                  <a class="active" href="candidates.html"><i class="bi bi-people"></i>Rechercher des profils</a>
+                </li>
+              </ul>
+
+              <p class="dash-nav-title">Entreprise</p>
+              <ul class="dash-nav">
+                <li>
+                  <a href="profile.html"><i class="bi bi-building"></i>Profil entreprise</a>
+                </li>
+              </ul>
+            </nav>
+
+            <div class="dash-sidebar-foot">
+              <ul class="dash-nav">
+                <li>
+                  <a href="../../index.html"><i class="bi bi-house"></i>Retour au site</a>
+                </li>
+                <li>
+                  <a href="#" data-action="logout"> <i class="bi bi-box-arrow-right"></i>Se deconnecter </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-main">
+        <header class="dash-topbar">
+          <button
+            class="dash-menu-btn d-lg-none"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#dashSidebar"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+
+          <div class="flex-grow-1 min-w-0">
+            <h1 class="dash-topbar-title">Rechercher des profils</h1>
+            <p class="dash-topbar-sub">Trouvez les profils qui correspondent a vos besoins</p>
+          </div>
+
+          <div class="d-none d-sm-flex align-items-center gap-2" data-topbar-user></div>
+        </header>
+
+        <main class="dash-content guarded" id="main">
+          <section class="dash-section">
+            <form class="candidates-search" data-candidates-form>
+              <div class="form-group flex-grow-1">
+                <label class="form-label" for="cs-keyword">Competence, poste ou nom</label>
+                <div class="search-input">
+                  <i class="bi bi-search"></i>
+                  <input
+                    class="form-control"
+                    type="search"
+                    id="cs-keyword"
+                    name="keyword"
+                    placeholder="React, designer, Yasmine..."
+                    autocomplete="off">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cs-city">Ville</label>
+                <select class="form-select" id="cs-city" name="city" data-options="cities"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cs-exp">Experience minimum</label>
+                <select class="form-select" id="cs-exp" name="minExperience">
+                  <option value="">Toutes</option>
+                  <option value="1">1 an et plus</option>
+                  <option value="3">3 ans et plus</option>
+                  <option value="5">5 ans et plus</option>
+                </select>
+              </div>
+            </form>
+
+            <p class="jobs-count mt-4" data-candidates-count></p>
+            <div class="row g-4" data-candidates-list></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" defer></script>
+
+    <!-- Application : utils, noyau, modeles, services, interface -->
+    <script src="../../js/core/constants.js" defer></script>
+    <script src="../../js/core/storage.js" defer></script>
+    <script src="../../js/core/navigation.js" defer></script>
+    <script src="../../js/core/session.js" defer></script>
+    <script src="../../js/core/guard.js" defer></script>
+    <script src="../../js/utils/formatter.js" defer></script>
+    <script src="../../js/utils/validator.js" defer></script>
+    <script src="../../js/models/user.model.js" defer></script>
+    <script src="../../js/models/job.model.js" defer></script>
+    <script src="../../js/models/application.model.js" defer></script>
+    <script src="../../js/models/interview.model.js" defer></script>
+    <script src="../../js/models/cv.model.js" defer></script>
+    <script src="../../js/services/auth.service.js" defer></script>
+    <script src="../../js/services/job.service.js" defer></script>
+    <script src="../../js/services/application.service.js" defer></script>
+    <script src="../../js/services/interview.service.js" defer></script>
+    <script src="../../js/services/candidate.service.js" defer></script>
+    <script src="../../js/services/company.service.js" defer></script>
+    <script src="../../js/services/cv.service.js" defer></script>
+    <script src="../../js/data/seed.js" defer></script>
+    <script src="../../js/ui/toast.js" defer></script>
+    <script src="../../js/ui/templates.js" defer></script>
+    <script src="../../js/ui/navbar.js" defer></script>
+    <script src="../../js/main.js" defer></script>
+
+    <!-- Script propre a cette page -->
+    <script src="../../js/pages/company/candidates.page.js" defer></script>
+  </body>
+</html>

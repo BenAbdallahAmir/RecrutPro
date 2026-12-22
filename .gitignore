@@ -1,0 +1,15 @@
+# Systeme
+.DS_Store
+Thumbs.db
+
+# Editeurs
+.vscode/
+.idea/
+*.swp
+
+# Dependances (le projet n'en a pas, mais la ligne evite un ajout accidentel)
+node_modules/
+
+# Fichiers temporaires
+*.log
+*.tmp

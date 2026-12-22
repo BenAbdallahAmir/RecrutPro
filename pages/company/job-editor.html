@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Publier une offre - RecrutPro</title>
+    <meta name="description" content="Creez ou modifiez une offre d'emploi.">
+    <meta name="theme-color" content="#FAF9F6">
+    <link rel="icon" href="../../assets/icons/favicon.svg">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/dashboards.css">
+    <link rel="stylesheet" href="../../css/pages/job-editor.css">
+  </head>
+  <body data-page="jobs">
+    <div class="dash">
+      <div class="offcanvas-lg offcanvas-start dash-sidebar" tabindex="-1" id="dashSidebar">
+        <div class="offcanvas-header">
+          <h2 class="offcanvas-title h6 text-white" id="dashSidebarTitle">Menu</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#dashSidebar"></button>
+        </div>
+
+        <div class="offcanvas-body p-0">
+          <div class="dash-sidebar-inner">
+            <a class="brand dash-brand" href="../../index.html">
+              <img class="brand-mark" src="../../assets/icons/favicon.svg" alt="" width="32" height="32">
+              <span class="brand-name">Recrut<span>Pro</span></span>
+            </a>
+
+            <span class="dash-role">Espace entreprise</span>
+
+            <nav>
+              <p class="dash-nav-title">Mon espace</p>
+              <ul class="dash-nav">
+                <li>
+                  <a href="dashboard.html"><i class="bi bi-grid"></i>Tableau de bord</a>
+                </li>
+              </ul>
+
+              <p class="dash-nav-title">Recrutement</p>
+              <ul class="dash-nav">
+                <li>
+                  <a class="active" href="jobs.html"><i class="bi bi-briefcase"></i>Mes offres</a>
+                </li>
+                <li>
+                  <a href="applications.html"><i class="bi bi-inbox"></i>Candidatures</a>
+                </li>
+                <li>
+                  <a href="interviews.html"><i class="bi bi-calendar-check"></i>Entretiens</a>
+                </li>
+                <li>
+                  <a href="candidates.html"><i class="bi bi-people"></i>Rechercher des profils</a>
+                </li>
+              </ul>
+
+              <p class="dash-nav-title">Entreprise</p>
+              <ul class="dash-nav">
+                <li>
+                  <a href="profile.html"><i class="bi bi-building"></i>Profil entreprise</a>
+                </li>
+              </ul>
+            </nav>
+
+            <div class="dash-sidebar-foot">
+              <ul class="dash-nav">
+                <li>
+                  <a href="../../index.html"><i class="bi bi-house"></i>Retour au site</a>
+                </li>
+                <li>
+                  <a href="#" data-action="logout"> <i class="bi bi-box-arrow-right"></i>Se deconnecter </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-main">
+        <header class="dash-topbar">
+          <button
+            class="dash-menu-btn d-lg-none"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#dashSidebar"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+
+          <div class="flex-grow-1 min-w-0">
+            <h1 class="dash-topbar-title">Publier une offre</h1>
+            <p class="dash-topbar-sub">Remplissez les informations du poste</p>
+          </div>
+
+          <div class="d-none d-sm-flex align-items-center gap-2" data-topbar-user></div>
+        </header>
+
+        <main class="dash-content guarded" id="main">
+          <form class="form-card" data-job-form novalidate>
+            <div class="form-block">
+              <h2 class="form-block-title">L'essentiel</h2>
+              <p class="form-block-hint">Ces informations apparaissent sur la carte de l'offre.</p>
+
+              <div class="row g-3">
+                <div class="col-12 form-group">
+                  <label class="form-label" for="jb-title">Intitule du poste *</label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="jb-title"
+                    name="title"
+                    placeholder="Developpeur Front-end Senior">
+                  <p class="field-error"></p>
+                </div>
+                <div class="col-sm-6 form-group">
+                  <label class="form-label" for="jb-category">Secteur *</label>
+                  <select class="form-select" id="jb-category" name="category" data-options="categories"></select>
+                  <p class="field-error"></p>
+                </div>
+                <div class="col-sm-6 form-group">
+                  <label class="form-label" for="jb-city">Ville *</label>
+                  <select class="form-select" id="jb-city" name="city" data-options="cities"></select>
+                  <p class="field-error"></p>
+                </div>
+                <div class="col-sm-4 form-group">
+                  <label class="form-label" for="jb-contract">Type de contrat *</label>
+                  <select class="form-select" id="jb-contract" name="contractType" data-options="contracts"></select>
+                  <p class="field-error"></p>
+                </div>
+                <div class="col-sm-4 form-group">
+                  <label class="form-label" for="jb-mode">Mode de travail</label>
+                  <select class="form-select" id="jb-mode" name="workMode" data-options="modes"></select>
+                </div>
+                <div class="col-sm-4 form-group">
+                  <label class="form-label" for="jb-level">Experience</label>
+                  <select class="form-select" id="jb-level" name="experienceLevel" data-options="levels"></select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <h2 class="form-block-title">Remuneration et delai</h2>
+              <p class="form-block-hint">Une fourchette affichee attire davantage de candidatures.</p>
+
+              <div class="row g-3">
+                <div class="col-sm-4 form-group">
+                  <label class="form-label" for="jb-min">Salaire minimum (TND)</label>
+                  <input class="form-control" type="number" id="jb-min" name="salaryMin" min="0" step="100">
+                  <p class="field-error"></p>
+                </div>
+                <div class="col-sm-4 form-group">
+                  <label class="form-label" for="jb-max">Salaire maximum (TND)</label>
+                  <input class="form-control" type="number" id="jb-max" name="salaryMax" min="0" step="100">
+                  <p class="field-error"></p>
+                </div>
+                <div class="col-sm-4 form-group">
+                  <label class="form-label" for="jb-deadline">Date limite</label>
+                  <input class="form-control" type="date" id="jb-deadline" name="deadline">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <h2 class="form-block-title">Le poste en detail</h2>
+              <p class="form-block-hint">Une ligne par element pour les missions, le profil et les avantages.</p>
+
+              <div class="row g-3">
+                <div class="col-12 form-group">
+                  <label class="form-label" for="jb-description">Description *</label>
+                  <textarea
+                    class="form-control"
+                    id="jb-description"
+                    name="description"
+                    rows="4"
+                    placeholder="Presentez le poste et le contexte de l'equipe."
+                  ></textarea>
+                  <p class="field-error"></p>
+                </div>
+                <div class="col-12 form-group">
+                  <label class="form-label" for="jb-missions">Missions</label>
+                  <textarea
+                    class="form-control"
+                    id="jb-missions"
+                    name="missions"
+                    rows="4"
+                    placeholder="Une mission par ligne"
+                  ></textarea>
+                  <p class="form-text">Une ligne par mission.</p>
+                </div>
+                <div class="col-12 form-group">
+                  <label class="form-label" for="jb-requirements">Profil recherche</label>
+                  <textarea
+                    class="form-control"
+                    id="jb-requirements"
+                    name="requirements"
+                    rows="4"
+                    placeholder="Un critere par ligne"
+                  ></textarea>
+                  <p class="form-text">Une ligne par critere.</p>
+                </div>
+                <div class="col-12 form-group">
+                  <label class="form-label" for="jb-benefits">Ce que vous offrez</label>
+                  <textarea
+                    class="form-control"
+                    id="jb-benefits"
+                    name="benefits"
+                    rows="3"
+                    placeholder="Un avantage par ligne"
+                  ></textarea>
+                  <p class="form-text">Une ligne par avantage.</p>
+                </div>
+                <div class="col-12 form-group">
+                  <label class="form-label" for="jb-skills">Competences attendues</label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="jb-skills"
+                    name="skills"
+                    placeholder="JavaScript, React, CSS">
+                  <p class="form-text">Separez-les par des virgules.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <h2 class="form-block-title">Publication</h2>
+
+              <div class="row g-3">
+                <div class="col-sm-6 form-group">
+                  <label class="form-label" for="jb-status">Statut</label>
+                  <select class="form-select" id="jb-status" name="status">
+                    <option value="open">Publiee, visible par les candidats</option>
+                    <option value="draft">Brouillon, non visible</option>
+                    <option value="closed">Fermee</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" data-submit-label>Publier l'offre</button>
+              <a class="btn btn-outline-dark" href="jobs.html">Annuler</a>
+              <button class="btn btn-link-accent ms-auto border-0 bg-transparent" type="button" data-delete-job hidden>
+                <i class="bi bi-trash"></i>Supprimer cette offre
+              </button>
+            </div>
+          </form>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" defer></script>
+
+    <!-- Application : utils, noyau, modeles, services, interface -->
+    <script src="../../js/core/constants.js" defer></script>
+    <script src="../../js/core/storage.js" defer></script>
+    <script src="../../js/core/navigation.js" defer></script>
+    <script src="../../js/core/session.js" defer></script>
+    <script src="../../js/core/guard.js" defer></script>
+    <script src="../../js/utils/formatter.js" defer></script>
+    <script src="../../js/utils/validator.js" defer></script>
+    <script src="../../js/models/user.model.js" defer></script>
+    <script src="../../js/models/job.model.js" defer></script>
+    <script src="../../js/models/application.model.js" defer></script>
+    <script src="../../js/models/interview.model.js" defer></script>
+    <script src="../../js/models/cv.model.js" defer></script>
+    <script src="../../js/services/auth.service.js" defer></script>
+    <script src="../../js/services/job.service.js" defer></script>
+    <script src="../../js/services/application.service.js" defer></script>
+    <script src="../../js/services/interview.service.js" defer></script>
+    <script src="../../js/services/candidate.service.js" defer></script>
+    <script src="../../js/services/company.service.js" defer></script>
+    <script src="../../js/services/cv.service.js" defer></script>
+    <script src="../../js/data/seed.js" defer></script>
+    <script src="../../js/ui/toast.js" defer></script>
+    <script src="../../js/ui/templates.js" defer></script>
+    <script src="../../js/ui/navbar.js" defer></script>
+    <script src="../../js/main.js" defer></script>
+
+    <!-- Script propre a cette page -->
+    <script src="../../js/pages/company/job-editor.page.js" defer></script>
+  </body>
+</html>

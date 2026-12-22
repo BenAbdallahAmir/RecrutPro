@@ -1,0 +1,24 @@
+.candidates-search {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.candidates-search .form-label {
+  margin-bottom: var(--space-1);
+  font-size: 0.75rem;
+}
+
+[data-candidates-list] .card-soft {
+  height: 100%;
+}
+
+@media (min-width: 768px) {
+  .candidates-search {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+  }
+}

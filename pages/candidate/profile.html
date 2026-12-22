@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mon profil - RecrutPro</title>
+    <meta name="description" content="Completez votre profil candidat sur RecrutPro.">
+    <meta name="theme-color" content="#FAF9F6">
+    <link rel="icon" href="../../assets/icons/favicon.svg">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/dashboards.css">
+    <link rel="stylesheet" href="../../css/pages/profile.css">
+  </head>
+  <body data-page="profile">
+    <div class="dash">
+      <div class="offcanvas-lg offcanvas-start dash-sidebar" tabindex="-1" id="dashSidebar">
+        <div class="offcanvas-header">
+          <h2 class="offcanvas-title h6 text-white" id="dashSidebarTitle">Menu</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#dashSidebar"></button>
+        </div>
+
+        <div class="offcanvas-body p-0 h-100">
+          <div class="dash-sidebar-inner">
+            <a class="brand dash-brand" href="../../index.html">
+              <img class="brand-mark" src="../../assets/icons/favicon.svg" alt="" width="32" height="32">
+              <span class="brand-name">Recrut<span>Pro</span></span>
+            </a>
+
+            <span class="dash-role">Espace candidat</span>
+
+            <nav>
+              <p class="dash-nav-title">Mon espace</p>
+              <ul class="dash-nav">
+                <li>
+                  <a href="dashboard.html"><i class="bi bi-grid"></i>Tableau de bord</a>
+                </li>
+                <li>
+                  <a href="applications.html"><i class="bi bi-send"></i>Mes candidatures</a>
+                </li>
+              </ul>
+
+              <p class="dash-nav-title">Mon profil</p>
+              <ul class="dash-nav">
+                <li>
+                  <a class="active" href="profile.html"><i class="bi bi-person"></i>Informations</a>
+                </li>
+                <li>
+                  <a href="cv.html"><i class="bi bi-file-earmark-text"></i>Mon CV</a>
+                </li>
+              </ul>
+            </nav>
+
+            <div class="dash-sidebar-foot">
+              <ul class="dash-nav">
+                <li>
+                  <a href="../../index.html"><i class="bi bi-house"></i>Retour au site</a>
+                </li>
+                <li>
+                  <a href="#" data-action="logout"> <i class="bi bi-box-arrow-right"></i>Se deconnecter </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-main">
+        <header class="dash-topbar">
+          <button
+            class="dash-menu-btn d-lg-none"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#dashSidebar"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+
+          <div class="flex-grow-1 min-w-0">
+            <h1 class="dash-topbar-title">Mon profil</h1>
+            <p class="dash-topbar-sub">Ces informations pre-remplissent vos candidatures</p>
+          </div>
+
+          <div class="d-none d-sm-flex align-items-center gap-2" data-topbar-user></div>
+        </header>
+
+        <main class="dash-content guarded" id="main">
+          <form class="form-card" data-profile-form novalidate>
+            <div class="form-block">
+              <h2 class="form-block-title">Informations personnelles</h2>
+              <p class="form-block-hint">Ces informations pre-remplissent vos candidatures.</p>
+
+              <div class="row g-3">
+                <div class="col-sm-6 form-group">
+                  <label class="form-label" for="pr-first">Prenom *</label>
+                  <input class="form-control" type="text" id="pr-first" name="firstName" autocomplete="given-name">
+                  <p class="field-error"></p>
+                </div>
+                <div class="col-sm-6 form-group">
+                  <label class="form-label" for="pr-last">Nom *</label>
+                  <input class="form-control" type="text" id="pr-last" name="lastName" autocomplete="family-name">
+                  <p class="field-error"></p>
+                </div>
+                <div class="col-sm-6 form-group">
+                  <label class="form-label" for="pr-email">Adresse email *</label>
+                  <input class="form-control" type="email" id="pr-email" name="email" autocomplete="email">
+                  <p class="field-error"></p>
+                </div>
+                <div class="col-sm-6 form-group">
+                  <label class="form-label" for="pr-phone">Telephone</label>
+                  <input class="form-control" type="tel" id="pr-phone" name="phone" autocomplete="tel">
+                  <p class="field-error"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <h2 class="form-block-title">Profil professionnel</h2>
+              <p class="form-block-hint">Ce que les entreprises voient en premier.</p>
+
+              <div class="row g-3">
+                <div class="col-sm-6 form-group">
+                  <label class="form-label" for="pr-title">Intitule de poste</label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="pr-title"
+                    name="title"
+                    placeholder="Developpeuse front-end">
+                </div>
+                <div class="col-sm-6 form-group">
+                  <label class="form-label" for="pr-city">Ville</label>
+                  <select class="form-select" id="pr-city" name="city" data-options="cities"></select>
+                </div>
+                <div class="col-sm-6 form-group">
+                  <label class="form-label" for="pr-years">Annees d'experience</label>
+                  <input class="form-control" type="number" id="pr-years" name="experienceYears" min="0" max="50">
+                  <p class="field-error"></p>
+                </div>
+                <div class="col-sm-6 form-group">
+                  <label class="form-label" for="pr-availability">Disponibilite</label>
+                  <select class="form-select" id="pr-availability" name="availability">
+                    <option value="">Non precisee</option>
+                    <option>Disponible immediatement</option>
+                    <option>Disponible dans 1 mois</option>
+                    <option>Disponible dans 3 mois</option>
+                    <option>Ouvert aux propositions</option>
+                  </select>
+                </div>
+                <div class="col-12 form-group">
+                  <label class="form-label" for="pr-portfolio">Portfolio ou LinkedIn</label>
+                  <input class="form-control" type="url" id="pr-portfolio" name="portfolio" placeholder="https://">
+                  <p class="field-error"></p>
+                </div>
+                <div class="col-12 form-group">
+                  <label class="form-label" for="pr-skills">Competences</label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="pr-skills"
+                    name="skills"
+                    placeholder="JavaScript, React, CSS">
+                  <p class="form-text">Separez-les par des virgules.</p>
+                </div>
+                <div class="col-12 form-group">
+                  <label class="form-label" for="pr-bio">Presentation</label>
+                  <textarea
+                    class="form-control"
+                    id="pr-bio"
+                    name="bio"
+                    rows="4"
+                    placeholder="Quelques lignes sur votre parcours et ce que vous cherchez."
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Enregistrer</button>
+              <button class="btn btn-outline-dark" type="reset">Annuler les modifications</button>
+            </div>
+          </form>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" defer></script>
+
+    <!-- Application : utils, noyau, modeles, services, interface -->
+    <script src="../../js/core/constants.js" defer></script>
+    <script src="../../js/core/storage.js" defer></script>
+    <script src="../../js/core/navigation.js" defer></script>
+    <script src="../../js/core/session.js" defer></script>
+    <script src="../../js/core/guard.js" defer></script>
+    <script src="../../js/utils/formatter.js" defer></script>
+    <script src="../../js/utils/validator.js" defer></script>
+    <script src="../../js/models/user.model.js" defer></script>
+    <script src="../../js/models/job.model.js" defer></script>
+    <script src="../../js/models/application.model.js" defer></script>
+    <script src="../../js/models/interview.model.js" defer></script>
+    <script src="../../js/models/cv.model.js" defer></script>
+    <script src="../../js/services/auth.service.js" defer></script>
+    <script src="../../js/services/job.service.js" defer></script>
+    <script src="../../js/services/application.service.js" defer></script>
+    <script src="../../js/services/interview.service.js" defer></script>
+    <script src="../../js/services/candidate.service.js" defer></script>
+    <script src="../../js/services/company.service.js" defer></script>
+    <script src="../../js/services/cv.service.js" defer></script>
+    <script src="../../js/data/seed.js" defer></script>
+    <script src="../../js/ui/toast.js" defer></script>
+    <script src="../../js/ui/templates.js" defer></script>
+    <script src="../../js/ui/navbar.js" defer></script>
+    <script src="../../js/main.js" defer></script>
+
+    <!-- Script propre a cette page -->
+    <script src="../../js/pages/candidate/profile.page.js" defer></script>
+  </body>
+</html>

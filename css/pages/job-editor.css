@@ -1,0 +1,41 @@
+
+.form-card {
+  max-width: 60rem;
+}
+
+#jb-min,
+#jb-max,
+#jb-deadline {
+  max-width: 14rem;
+}
+
+
+#jb-missions,
+#jb-requirements,
+#jb-benefits {
+  line-height: 1.75;
+}
+
+
+[data-delete-job] {
+  color: var(--danger);
+}
+
+[data-delete-job]:hover {
+  color: var(--danger);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 767.98px) {
+  #jb-min,
+  #jb-max,
+  #jb-deadline {
+    max-width: none;
+  }
+
+  [data-delete-job] {
+    margin-left: 0 !important;
+    justify-content: flex-start;
+  }
+}

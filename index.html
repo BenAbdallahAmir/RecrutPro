@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RecrutPro</title>
+    <meta
+      name="description"
+      content="RecrutPro met en relation les entreprises et les candidats : publiez vos offres, postulez et suivez chaque candidature."
+    />
+    <link rel="icon" href="assets/icons/favicon.svg" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    />
+
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/pages/home.css" />
+  </head>
+  <body data-page="home">
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a class="navbar-brand brand" href="index.html#accueil">
+            <img
+              src="assets/icons/favicon.svg"
+              alt="RecrutPro"
+              width="32"
+              height="32"
+            />
+            <span class="brand-name">Recrut<span>Pro</span></span>
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav nav-main mx-lg-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html#accueil">Accueil</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html#apropos">A propos</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html#services">Services</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html#offres">Offres</a>
+              </li>
+            </ul>
+            <!-- Zone remplie par js/ui/navbar.js selon l'utilisateur connecte -->
+            <div
+              class="nav-actions d-flex align-items-center gap-2"
+              data-navbar-actions
+            ></div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="home-hero" id="accueil">
+        <div class="container">
+          <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-6">
+              <p class="eyebrow">L'avenir du recrutement</p>
+              <h1 class="home-hero-title">
+                Trouvez le bon talent. Construisez
+                <span class="text-accent">votre reussite.</span>
+              </h1>
+              <p class="home-hero-lead">
+                RecrutPro reunit les entreprises qui recrutent et les
+                professionnels qui cherchent leur prochain poste. Publiez une
+                offre, postulez, suivez chaque etape au meme endroit.
+              </p>
+
+              <div class="home-hero-actions">
+                <a class="btn btn-primary btn-lg" href="pages/jobs/jobs.html"
+                  >Voir les offres</a
+                >
+                <a
+                  class="btn btn-outline-dark btn-lg"
+                  href="pages/auth/register.html"
+                  >Recruter</a
+                >
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <!-- Illustration a remplacer par l'export Figma :
+                 assets/images/hero-illustration.svg -->
+              <img
+                class="home-hero-image"
+                src="assets/images/hero-image.png"
+                alt="Trois personnes assemblent les pieces d'un puzzle autour d'un CV"
+                width="520"
+                height="380"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chiffres -->
+      <section class="home-stats-band">
+        <div class="container">
+          <dl class="stats-box">
+            <div class="stat-cell">
+              <dd data-stat="jobs">0</dd>
+              <dt>offres en ligne</dt>
+            </div>
+            <div class="stat-cell">
+              <dd data-stat="companies">0</dd>
+              <dt>entreprises inscrites</dt>
+            </div>
+            <div class="stat-cell">
+              <dd data-stat="candidates">0</dd>
+              <dt>candidats inscrits</dt>
+            </div>
+            <div class="stat-cell">
+              <dd data-stat="applications">0</dd>
+              <dt>candidatures envoyees</dt>
+            </div>
+          </dl>
+          <p class="demo-note mt-3">
+            <i class="bi bi-info-circle"></i>Chiffres calcules a partir des
+            donnees de demonstration.
+          </p>
+        </div>
+      </section>
+
+      <!-- Proposition de valeur -->
+      <section class="section section-surface" id="services">
+        <div class="container">
+          <!-- Titre a gauche, texte a droite, comme la maquette -->
+          <div class="row g-4 home-split-head">
+            <div class="col-lg-6">
+              <h2 class="section-title" id="services-title">
+                Tout ce qu'il faut pour trouver la bonne personne.
+              </h2>
+            </div>
+            <div class="col-lg-6 d-flex align-items-end">
+              <p class="section-lead mb-0">
+                Une seule plateforme pour simplifier la facon dont les
+                entreprises recrutent et dont les professionnels decouvrent de
+                nouvelles opportunites.
+              </p>
+            </div>
+          </div>
+
+          <div class="row g-4 mt-2">
+            <div class="col-md-4">
+              <article class="feature-card h-100">
+                <span class="feature-icon"><i class="bi bi-search"></i></span>
+                <p class="feature-audience">Pour les candidats</p>
+                <h3 class="feature-title">Recherche ciblee</h3>
+                <p class="feature-text">
+                  Filtrez par ville, contrat, experience et secteur pour ne voir
+                  que les offres qui vous correspondent vraiment.
+                </p>
+              </article>
+            </div>
+            <div class="col-md-4">
+              <article class="feature-card h-100">
+                <span class="feature-icon"
+                  ><i class="bi bi-briefcase"></i
+                ></span>
+                <p class="feature-audience">Pour les entreprises</p>
+                <h3 class="feature-title">Recrutement simplifie</h3>
+                <p class="feature-text">
+                  Publiez une offre en quelques minutes et retrouvez toutes les
+                  candidatures triees par statut au meme endroit.
+                </p>
+              </article>
+            </div>
+            <div class="col-md-4">
+              <article class="feature-card h-100">
+                <span class="feature-icon"
+                  ><i class="bi bi-graph-up-arrow"></i
+                ></span>
+                <p class="feature-audience">Pour les professionnels</p>
+                <h3 class="feature-title">Suivi de carriere</h3>
+                <p class="feature-text">
+                  Construisez votre CV une seule fois, puis suivez chaque
+                  candidature de l'envoi jusqu'a la reponse.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Les deux publics -->
+      <section class="section" id="apropos">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <article class="audience-card audience-card-candidate h-100">
+                <p class="audience-label">Pour les candidats</p>
+                <h3 class="audience-title">
+                  Votre prochaine opportunite commence ici.
+                </h3>
+                <p class="audience-text">
+                  Decouvrez des postes qui vous ressemblent, explorez les
+                  entreprises qui recrutent et postulez avec un profil deja
+                  pret.
+                </p>
+                <a class="btn btn-primary" href="pages/jobs/jobs.html"
+                  >Explorer les offres</a
+                >
+              </article>
+            </div>
+
+            <div class="col-lg-6">
+              <article class="audience-card audience-card-company h-100">
+                <p class="audience-label">Pour les entreprises</p>
+                <h3 class="audience-title">
+                  Rencontrez les profils qui font avancer votre equipe.
+                </h3>
+                <p class="audience-text">
+                  Presentez vos offres, attirez des professionnels qualifies et
+                  simplifiez chaque etape de votre recrutement.
+                </p>
+                <a class="btn btn-primary" href="pages/auth/register.html"
+                  >Commencer a recruter</a
+                >
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Offres -->
+      <section class="section section-surface" id="offres">
+        <div class="container">
+          <div class="row g-4 home-split-head align-items-end">
+            <div class="col-lg-7">
+              <h2 class="section-title" id="offres-title">
+                Des opportunites a explorer.
+              </h2>
+              <p class="section-lead mb-0 mt-3">
+                Decouvrez les postes proposes par les entreprises qui cherchent
+                leur prochain collaborateur.
+              </p>
+            </div>
+            <div class="col-lg-5 text-lg-end">
+              <a class="btn btn-outline-dark" href="pages/jobs/jobs.html"
+                >Toutes les offres</a
+              >
+            </div>
+          </div>
+
+          <!-- Grille 2x2, remplie par js/pages/home.page.js -->
+          <div class="row g-4 mt-2" data-featured-jobs></div>
+        </div>
+      </section>
+
+      <!-- Appel a l'action -->
+      <section class="home-cta">
+        <div class="container">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+              <h2 class="home-cta-title" id="cta-title">
+                Les belles opportunites naissent de la bonne rencontre.
+              </h2>
+            </div>
+            <div class="col-lg-6">
+              <p class="home-cta-text">
+                Que vous construisiez une equipe ou que vous cherchiez votre
+                prochain defi, votre parcours commence ici.
+              </p>
+              <div class="home-cta-actions">
+                <a class="btn btn-dark btn-lg" href="pages/jobs/jobs.html"
+                  >Trouver un poste</a
+                >
+                <a
+                  class="btn btn-outline-on-accent btn-lg"
+                  href="pages/auth/register.html"
+                  >Recruter</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row gy-5">
+          <div class="col-lg-4 footer-brand">
+            <a class="brand" href="index.html#accueil">
+              <img
+                class="brand-mark"
+                src="assets/icons/favicon.svg"
+                alt=""
+                width="32"
+                height="32"
+              />
+              <span class="brand-name">Recrut<span>Pro</span></span>
+            </a>
+            <p class="footer-about">
+              Une plateforme ou les entreprises publient leurs offres et ou les
+              professionnels trouvent le poste qui leur correspond.
+            </p>
+          </div>
+
+          <nav class="col-6 col-md-3 col-lg-2">
+            <h2 class="footer-title" id="footer-nav">Navigation</h2>
+            <ul class="footer-links">
+              <li><a href="pages/jobs/jobs.html">Offres d'emploi</a></li>
+              <li><a href="index.html#apropos">A propos</a></li>
+              <li><a href="index.html#services">Services</a></li>
+              <li><a href="index.html#accueil">Accueil</a></li>
+            </ul>
+          </nav>
+
+          <nav class="col-6 col-md-3 col-lg-2">
+            <h2 class="footer-title" id="footer-res">Ressources</h2>
+            <ul class="footer-links">
+              <li><a href="pages/auth/register.html">Creer un compte</a></li>
+              <li><a href="pages/auth/login.html">Connexion</a></li>
+              <li><a href="404.html">Confidentialite</a></li>
+              <li><a href="404.html">Conditions</a></li>
+            </ul>
+          </nav>
+
+          <nav class="col-12 col-md-3 col-lg-2">
+            <h2 class="footer-title" id="footer-social">Nous suivre</h2>
+            <ul class="footer-links">
+              <li>
+                <a href="404.html"><i class="bi bi-linkedin"></i>LinkedIn</a>
+              </li>
+              <li>
+                <a href="404.html"><i class="bi bi-instagram"></i>Instagram</a>
+              </li>
+              <li>
+                <a href="404.html"><i class="bi bi-facebook"></i>Facebook</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="mb-0">&copy; 2026 RecrutPro. Tous droits reserves.</p>
+          <ul class="footer-legal">
+            <li><a href="404.html">Confidentialite</a></li>
+            <li><a href="404.html">Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+      defer
+    ></script>
+
+    <!-- Application : utils, noyau, modeles, services, interface -->
+    <script src="js/core/constants.js" defer></script>
+    <script src="js/core/storage.js" defer></script>
+    <script src="js/core/navigation.js" defer></script>
+    <script src="js/core/session.js" defer></script>
+    <script src="js/core/guard.js" defer></script>
+    <script src="js/utils/formatter.js" defer></script>
+    <script src="js/utils/validator.js" defer></script>
+    <script src="js/models/user.model.js" defer></script>
+    <script src="js/models/job.model.js" defer></script>
+    <script src="js/models/application.model.js" defer></script>
+    <script src="js/models/interview.model.js" defer></script>
+    <script src="js/models/cv.model.js" defer></script>
+    <script src="js/services/auth.service.js" defer></script>
+    <script src="js/services/job.service.js" defer></script>
+    <script src="js/services/application.service.js" defer></script>
+    <script src="js/services/interview.service.js" defer></script>
+    <script src="js/services/candidate.service.js" defer></script>
+    <script src="js/services/company.service.js" defer></script>
+    <script src="js/services/cv.service.js" defer></script>
+    <script src="js/data/seed.js" defer></script>
+    <script src="js/ui/toast.js" defer></script>
+    <script src="js/ui/templates.js" defer></script>
+    <script src="js/ui/navbar.js" defer></script>
+    <script src="js/main.js" defer></script>
+
+    <!-- Script propre a cette page -->
+    <script src="js/pages/home.page.js" defer></script>
+  </body>
+</html>
